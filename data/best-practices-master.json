@@ -1,0 +1,82 @@
+[
+  {
+    "id": "bp01",
+    "category": "cleaning",
+    "title": "ダブルチェック清掃体制",
+    "description": "清掃担当者と別のスタッフによる二重確認を実施。髪の毛やゴミの見落としを大幅削減。",
+    "impact": "清掃クレーム50%削減",
+    "difficulty": "中"
+  },
+  {
+    "id": "bp02",
+    "category": "cleaning",
+    "title": "清掃チェックリストの写真記録",
+    "description": "各清掃項目完了時にスマホで写真撮影し、記録を残す。クレーム発生時の確認・改善に活用。",
+    "impact": "クレーム対応時間短縮",
+    "difficulty": "低"
+  },
+  {
+    "id": "bp03",
+    "category": "service",
+    "title": "ウェルカムメッセージカード",
+    "description": "手書きのウェルカムカードを客室に設置。リピーターには名前入りで。口コミで高評価多数。",
+    "impact": "口コミ評価向上",
+    "difficulty": "低"
+  },
+  {
+    "id": "bp04",
+    "category": "service",
+    "title": "5分ルール（お待たせしない）",
+    "description": "フロントでの待ち時間を5分以内にする目標を設定。混雑時は声かけで安心感を提供。",
+    "impact": "チェックインクレーム減少",
+    "difficulty": "低"
+  },
+  {
+    "id": "bp05",
+    "category": "service",
+    "title": "周辺グルメマップの作成",
+    "description": "スタッフおすすめの飲食店マップを作成・配布。地域の魅力を伝え、口コミでも好評。",
+    "impact": "満足度UP・リピート率向上",
+    "difficulty": "中"
+  },
+  {
+    "id": "bp06",
+    "category": "facility",
+    "title": "月次設備点検日の設定",
+    "description": "毎月1日を設備総点検日と定め、全室の設備を確認。故障の早期発見で大規模修繕を防止。",
+    "impact": "設備クレーム30%削減",
+    "difficulty": "中"
+  },
+  {
+    "id": "bp07",
+    "category": "facility",
+    "title": "USB充電器の全室設置",
+    "description": "枕元にUSB充電ポートを設置。設備投資は小さいが、口コミでの言及率が高い改善項目。",
+    "impact": "設備評価向上",
+    "difficulty": "中"
+  },
+  {
+    "id": "bp08",
+    "category": "noise",
+    "title": "防音対策（ドアクローザー調整）",
+    "description": "ドアクローザーの速度調整で、ドアの「バタン」音を軽減。廊下の騒音クレーム大幅減。",
+    "impact": "騒音クレーム減少",
+    "difficulty": "低"
+  },
+  {
+    "id": "bp09",
+    "category": "food",
+    "title": "朝食メニュー週替わり制",
+    "description": "連泊ゲスト向けに、朝食メニューを週替わりで変更。飽きを防ぎリピーター満足度UP。",
+    "impact": "朝食満足度向上",
+    "difficulty": "高"
+  },
+  {
+    "id": "bp10",
+    "category": "service",
+    "title": "口コミ返信24時間ルール",
+    "description": "低評価口コミには24時間以内に返信する体制を構築。迅速な対応が信頼につながる。",
+    "impact": "オンライン評判改善",
+    "difficulty": "中"
+  }
+]

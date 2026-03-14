@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS向上アプリ - ダッシュボード</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="header-logo">
+    <img src="assets/img/logo.png" alt="PRIMECHANGE" height="40">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html">ホーム</a>
+    <a href="strategy.html">戦略</a>
+    <a href="alerts.html">アラート</a>
+    <a href="tasks.html">タスク</a>
+    <a href="goals.html">目標</a>
+    <a href="best-practices.html">ナレッジ</a>
+    <a href="checklists.html">チェック</a>
+    <a href="settings.html">設定</a>
+  </nav>
+  <div class="header-right">
+    <button class="menu-btn" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobile-menu">
+  <a href="index.html">ホーム</a>
+  <a href="strategy.html">戦略</a>
+  <a href="alerts.html">アラート</a>
+  <a href="tasks.html">タスク</a>
+  <a href="goals.html">目標</a>
+  <a href="best-practices.html">ナレッジ</a>
+  <a href="checklists.html">チェックリスト</a>
+  <a href="settings.html">設定</a>
+</div>
+
+<div class="container">
+  <!-- KPIカード -->
+  <div class="kpi-grid" id="kpi-cards">
+    <div class="kpi-card alert">
+      <span class="kpi-value" id="kpi-alerts">-</span>
+      <span class="kpi-label">未対応アラート</span>
+    </div>
+    <div class="kpi-card info">
+      <span class="kpi-value" id="kpi-tasks">-</span>
+      <span class="kpi-label">進行中タスク</span>
+    </div>
+    <div class="kpi-card success">
+      <span class="kpi-value" id="kpi-goal-rate">-</span>
+      <span class="kpi-label">目標達成率</span>
+    </div>
+    <div class="kpi-card warning">
+      <span class="kpi-value" id="kpi-checklist">-</span>
+      <span class="kpi-label">チェック完了率</span>
+    </div>
+  </div>
+
+  <!-- 今日のアクション -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">今日のアクション</span>
+      <span class="badge badge-gray" id="action-count">0件</span>
+    </div>
+    <div id="action-list">
+      <div class="loading">読み込み中</div>
+    </div>
+  </div>
+
+  <!-- ホテルクイックステータス -->
+  <div class="section-header">
+    <span class="section-title">19ホテル ステータス</span>
+  </div>
+  <div class="hotel-grid" id="hotel-grid">
+    <div class="loading">読み込み中</div>
+  </div>
+</div>
+
+<!-- 下部ナビ -->
+
+<footer class="app-footer">
+  <img src="assets/img/logo.png" alt="PRIMECHANGE" height="28">
+  <p>CS向上アプリ v1.0 &copy; PRIMECHANGE</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">📊</span>ホーム</a>
+  <a href="strategy.html"><span class="nav-icon">📐</span>戦略</a>
+  <a href="alerts.html"><span class="nav-icon" style="position:relative;">🔔<span class="nav-badge badge-alerts"></span></span>アラート</a>
+  <a href="tasks.html"><span class="nav-icon" style="position:relative;">📋<span class="nav-badge badge-tasks"></span></span>タスク</a>
+  <a href="goals.html"><span class="nav-icon">🎯</span>目標</a>
+  <a href="checklists.html"><span class="nav-icon">✅</span>チェック</a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/router.js"></script>
+<script>
+function escHtml(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  let t = document.querySelector('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+async function initDashboard() {
+  const [ranked, reviews, meta] = await Promise.all([
+    DataLoader.getRanked(),
+    DataLoader.getReviews(),
+    DataLoader.getMeta(),
+  ]);
+
+  if (!ranked) {
+    document.getElementById('hotel-grid').innerHTML =
+      '<div class="empty-state"><div class="empty-icon">⚠️</div><div class="empty-text">データの読み込みに失敗しました。<br>設定画面でデータソースを確認してください。</div></div>';
+    return;
+  }
+
+  // --- KPI計算 ---
+  const badges = await Notifications.refresh();
+
+  // 未対応アラート
+  document.getElementById('kpi-alerts').textContent = badges.totalAlerts;
+
+  // 進行中タスク
+  document.getElementById('kpi-tasks').textContent = badges.activeTasks;
+
+  // 目標達成率
+  const goals = Store.getGoals();
+  let goalCount = 0, goalMet = 0;
+  ranked.forEach(h => {
+    const g = goals[h.key];
+    if (g) {
+      goalCount++;
+      if (h.avg >= g.avg_score) goalMet++;
+    }
+  });
+  const goalRate = goalCount > 0 ? Math.round(goalMet / goalCount * 100) : '-';
+  document.getElementById('kpi-goal-rate').textContent = goalRate === '-' ? '-' : goalRate + '%';
+
+  // チェック完了率
+  const checklists = Store.getChecklists();
+  let totalChecks = 0, doneChecks = 0;
+  try {
+    const masterRes = await fetch('data/checklist-master.json');
+    const master = await masterRes.json();
+    const totalItemsPerHotel = master.categories.reduce((s, c) => s + c.items.length, 0);
+    Object.entries(checklists).forEach(([hk, items]) => {
+      totalChecks += totalItemsPerHotel;
+      doneChecks += Object.values(items).filter(v => v.checked).length;
+    });
+  } catch (e) {}
+  const checkRate = totalChecks > 0 ? Math.round(doneChecks / totalChecks * 100) : '-';
+  document.getElementById('kpi-checklist').textContent = checkRate === '-' ? '-' : checkRate + '%';
+
+  // --- 今日のアクション ---
+  const today = new Date().toISOString().slice(0, 10);
+  const actions = [];
+
+  // 低評価アラート（最新5件）
+  if (reviews) {
+    const alerts = Store.getAlerts();
+    for (const [hk, revs] of Object.entries(reviews)) {
+      for (const r of revs) {
+        if (r.r < CS_CONFIG.ALERT_THRESHOLD && (r.c || r.g || r.b)) {
+          const id = (hk + r.d + r.r + (r.c || '').slice(0, 30)).split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0);
+          const alertId = 'alert_' + Math.abs(id).toString(36);
+          if (!alerts[alertId] || alerts[alertId].status === '未対応') {
+            const hotelName = ranked.find(h => h.key === hk)?.name || hk;
+            actions.push({
+              type: 'alert',
+              icon: '🔔',
+              text: `${hotelName}: ${r.r}点の口コミ（${r.d}）`,
+              link: 'alerts.html',
+              date: r.d,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  // 期限切れタスク
+  const tasks = Store.getTasks();
+  tasks.filter(t => t.status !== 'done' && t.deadline && t.deadline <= today).forEach(t => {
+    actions.push({
+      type: 'overdue',
+      icon: '⚠️',
+      text: `期限切れ: ${t.title}`,
+      link: 'tasks.html',
+      date: t.deadline,
+    });
+  });
+
+  // 期限接近タスク（3日以内）
+  const soon = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+  tasks.filter(t => t.status !== 'done' && t.deadline && t.deadline > today && t.deadline <= soon).forEach(t => {
+    actions.push({
+      type: 'upcoming',
+      icon: '📅',
+      text: `期限接近: ${t.title}（${t.deadline}）`,
+      link: 'tasks.html',
+      date: t.deadline,
+    });
+  });
+
+  // ソート＆表示
+  actions.sort((a, b) => b.date.localeCompare(a.date));
+  const display = actions.slice(0, 10);
+  document.getElementById('action-count').textContent = actions.length + '件';
+  const actionList = document.getElementById('action-list');
+
+  if (display.length === 0) {
+    actionList.innerHTML = '<div class="empty-state"><div class="empty-icon">✨</div><div class="empty-text">現在アクションはありません</div></div>';
+  } else {
+    actionList.innerHTML = display.map(a => `
+      <a href="${a.link}" class="list-item" style="text-decoration:none;color:inherit;">
+        <span style="font-size:1.2rem;">${a.icon}</span>
+        <div class="item-content">
+          <div class="item-title">${escHtml(a.text)}</div>
+        </div>
+        <span class="text-xs text-muted">▸</span>
+      </a>
+    `).join('');
+  }
+
+  // --- ホテルグリッド ---
+  const grid = document.getElementById('hotel-grid');
+  const alerts = Store.getAlerts();
+
+  grid.innerHTML = ranked.map(h => {
+    const tierColor = CS_CONFIG.TIERS[h.tier]?.color || '#64748B';
+    // 未対応アラート数
+    let alertCnt = 0;
+    if (reviews && reviews[h.key]) {
+      reviews[h.key].forEach(r => {
+        if (r.r < CS_CONFIG.ALERT_THRESHOLD) {
+          const id = (h.key + r.d + r.r + (r.c || '').slice(0, 30)).split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0);
+          const alertId = 'alert_' + Math.abs(id).toString(36);
+          if (!alerts[alertId] || alerts[alertId].status === '未対応') alertCnt++;
+        }
+      });
+    }
+    return `
+      <div class="hotel-cell" style="border-left-color:${tierColor};" onclick="location.href='alerts.html'">
+        <div class="hotel-name" title="${escHtml(h.name)}">${escHtml(h.name.replace(/コンフォートホテル/g, 'CH'))}</div>
+        <div class="hotel-score" style="color:${tierColor};">${h.avg}</div>
+        <div class="hotel-info">
+          <span class="badge" style="background:${tierColor}20;color:${tierColor};font-size:0.6rem;">${h.tier}</span>
+          ${alertCnt > 0 ? `<span class="badge badge-red" style="font-size:0.6rem;margin-left:4px;">${alertCnt}件</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+initDashboard();
+</script>
+</body>
+</html>

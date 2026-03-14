@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS向上アプリ - チェックリスト</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="header-logo">
+    <img src="assets/img/logo.png" alt="PRIMECHANGE" height="40">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html">ホーム</a>
+    <a href="strategy.html">戦略</a>
+    <a href="alerts.html">アラート</a>
+    <a href="tasks.html">タスク</a>
+    <a href="goals.html">目標</a>
+    <a href="best-practices.html">ナレッジ</a>
+    <a href="checklists.html">チェック</a>
+    <a href="settings.html">設定</a>
+  </nav>
+  <div class="header-right">
+    <button class="menu-btn" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobile-menu">
+  <a href="index.html">ホーム</a>
+  <a href="strategy.html">戦略</a>
+  <a href="alerts.html">アラート</a>
+  <a href="tasks.html">タスク</a>
+  <a href="goals.html">目標</a>
+  <a href="best-practices.html">ナレッジ</a>
+  <a href="checklists.html">チェックリスト</a>
+  <a href="settings.html">設定</a>
+</div>
+
+<div class="container">
+  <!-- ホテル選択 -->
+  <div class="filter-bar">
+    <select class="form-select" id="checklist-hotel" style="flex:1;"></select>
+  </div>
+
+  <!-- 進捗 -->
+  <div id="checklist-progress"></div>
+
+  <!-- カテゴリタブ -->
+  <div class="tabs" id="checklist-tabs"></div>
+
+  <!-- チェックリスト -->
+  <div class="card" style="padding:0;">
+    <div id="checklist-items" style="padding:8px 12px;">
+      <div class="empty-state"><div class="empty-icon">🏨</div><div class="empty-text">ホテルを選択してください</div></div>
+    </div>
+  </div>
+</div>
+
+
+<footer class="app-footer">
+  <img src="assets/img/logo.png" alt="PRIMECHANGE" height="28">
+  <p>CS向上アプリ v1.0 &copy; PRIMECHANGE</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">📊</span>ホーム</a>
+  <a href="strategy.html"><span class="nav-icon">📐</span>戦略</a>
+  <a href="alerts.html"><span class="nav-icon" style="position:relative;">🔔<span class="nav-badge badge-alerts"></span></span>アラート</a>
+  <a href="tasks.html"><span class="nav-icon" style="position:relative;">📋<span class="nav-badge badge-tasks"></span></span>タスク</a>
+  <a href="goals.html"><span class="nav-icon">🎯</span>目標</a>
+  <a href="checklists.html"><span class="nav-icon">✅</span>チェック</a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/checklists.js"></script>
+<script src="js/router.js"></script>
+<script>ChecklistsManager.init();</script>
+</body>
+</html>

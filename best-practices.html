@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS向上アプリ - ベストプラクティス</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="header-logo">
+    <img src="assets/img/logo.png" alt="PRIMECHANGE" height="40">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html">ホーム</a>
+    <a href="strategy.html">戦略</a>
+    <a href="alerts.html">アラート</a>
+    <a href="tasks.html">タスク</a>
+    <a href="goals.html">目標</a>
+    <a href="best-practices.html">ナレッジ</a>
+    <a href="checklists.html">チェック</a>
+    <a href="settings.html">設定</a>
+  </nav>
+  <div class="header-right">
+    <button class="menu-btn" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobile-menu">
+  <a href="index.html">ホーム</a>
+  <a href="strategy.html">戦略</a>
+  <a href="alerts.html">アラート</a>
+  <a href="tasks.html">タスク</a>
+  <a href="goals.html">目標</a>
+  <a href="best-practices.html">ナレッジ</a>
+  <a href="checklists.html">チェックリスト</a>
+  <a href="settings.html">設定</a>
+</div>
+
+<div class="container">
+  <!-- トップホテル -->
+  <div class="section-header">
+    <span class="section-title">トップ5ホテル</span>
+  </div>
+  <div id="top-hotels">
+    <div class="loading">読み込み中</div>
+  </div>
+
+  <!-- ベストプラクティス集 -->
+  <div class="section-header">
+    <span class="section-title">改善ノウハウ集</span>
+  </div>
+  <div id="master-practices"></div>
+
+  <!-- 改善成功事例 -->
+  <div class="section-header">
+    <span class="section-title">改善成功事例</span>
+    <button class="btn btn-primary btn-sm" id="add-practice-btn">+ 投稿</button>
+  </div>
+  <div id="user-practices"></div>
+
+  <!-- ホテル間比較 -->
+  <div class="section-header" style="margin-top:24px;">
+    <span class="section-title">ホテル間比較</span>
+  </div>
+  <div class="card">
+    <div class="flex gap-8 flex-wrap mb-16">
+      <select class="form-select compare-hotel" style="flex:1;min-width:140px;"></select>
+      <select class="form-select compare-hotel" style="flex:1;min-width:140px;"></select>
+      <select class="form-select compare-hotel" style="flex:1;min-width:140px;"></select>
+    </div>
+    <div id="comparison-chart">
+      <div class="empty-state"><div class="empty-text">2つ以上のホテルを選択してください</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 事例投稿モーダル -->
+<div class="modal-overlay" id="practice-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>改善事例を投稿</h3>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">タイトル</label>
+      <input class="form-input" id="practice-title" placeholder="例: ダブルチェック清掃を導入">
+    </div>
+    <div class="form-group">
+      <label class="form-label">詳細</label>
+      <textarea class="form-textarea" id="practice-desc" placeholder="どのような改善を行い、どのような効果があったか"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ホテル（任意）</label>
+      <select class="form-select" id="practice-hotel"></select>
+    </div>
+    <button class="btn btn-primary" id="practice-save" style="width:100%;margin-top:8px;">投稿</button>
+  </div>
+</div>
+
+
+<footer class="app-footer">
+  <img src="assets/img/logo.png" alt="PRIMECHANGE" height="28">
+  <p>CS向上アプリ v1.0 &copy; PRIMECHANGE</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">📊</span>ホーム</a>
+  <a href="strategy.html"><span class="nav-icon">📐</span>戦略</a>
+  <a href="alerts.html"><span class="nav-icon" style="position:relative;">🔔<span class="nav-badge badge-alerts"></span></span>アラート</a>
+  <a href="tasks.html"><span class="nav-icon" style="position:relative;">📋<span class="nav-badge badge-tasks"></span></span>タスク</a>
+  <a href="goals.html"><span class="nav-icon">🎯</span>目標</a>
+  <a href="checklists.html"><span class="nav-icon">✅</span>チェック</a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/best-practices.js"></script>
+<script src="js/router.js"></script>
+<script>BestPracticesManager.init();</script>
+</body>
+</html>

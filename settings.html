@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS向上アプリ - 設定</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="header-logo">
+    <img src="assets/img/logo.png" alt="PRIMECHANGE" height="40">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html">ホーム</a>
+    <a href="strategy.html">戦略</a>
+    <a href="alerts.html">アラート</a>
+    <a href="tasks.html">タスク</a>
+    <a href="goals.html">目標</a>
+    <a href="best-practices.html">ナレッジ</a>
+    <a href="checklists.html">チェック</a>
+    <a href="settings.html">設定</a>
+  </nav>
+  <div class="header-right">
+    <button class="menu-btn" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobile-menu">
+  <a href="index.html">ホーム</a>
+  <a href="strategy.html">戦略</a>
+  <a href="alerts.html">アラート</a>
+  <a href="tasks.html">タスク</a>
+  <a href="goals.html">目標</a>
+  <a href="best-practices.html">ナレッジ</a>
+  <a href="checklists.html">チェックリスト</a>
+  <a href="settings.html">設定</a>
+</div>
+
+<div class="container">
+  <!-- データ統計 -->
+  <div class="section-header">
+    <span class="section-title">データ概要</span>
+  </div>
+  <div id="data-stats">
+    <div class="loading">読み込み中</div>
+  </div>
+
+  <!-- データソース設定 -->
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <span class="card-title">データソース</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">データベースURL（ポータルからの相対パス）</label>
+      <input class="form-input" id="data-base-url" placeholder="portal-data/">
+    </div>
+    <div class="flex gap-8">
+      <button class="btn btn-primary btn-sm" id="save-settings">保存</button>
+      <button class="btn btn-outline btn-sm" id="refresh-data">データ更新</button>
+    </div>
+  </div>
+
+  <!-- エクスポート/インポート -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">データバックアップ</span>
+    </div>
+    <p class="text-sm text-muted mb-16">アラート対応記録・タスク・目標・チェックリストなど、全てのアプリデータをJSON形式でエクスポート/インポートできます。</p>
+    <div class="flex gap-8 flex-wrap">
+      <button class="btn btn-primary btn-sm" id="export-btn">エクスポート</button>
+      <button class="btn btn-outline btn-sm" id="import-btn">インポート</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;">
+    </div>
+  </div>
+
+  <!-- データリセット -->
+  <div class="card" style="border-left: 4px solid var(--red);">
+    <div class="card-header">
+      <span class="card-title" style="color:var(--red);">データリセット</span>
+    </div>
+    <p class="text-sm text-muted mb-16">全てのアプリデータ（対応記録・タスク・目標・チェックリスト）を削除します。ポータルの元データは影響を受けません。</p>
+    <button class="btn btn-danger btn-sm" id="reset-btn">全データリセット</button>
+  </div>
+
+  <!-- アプリ情報 -->
+  <div class="card text-center text-sm text-muted" style="margin-top:20px;">
+    <p>CS向上アプリ v1.0</p>
+    <p>PRIMECHANGE ホテル品質管理</p>
+    <p style="margin-top:8px;">
+      <a href="../ホテル口コミ/ホームページ/index.html" style="color:var(--accent);text-decoration:none;">口コミ分析ポータルを開く →</a>
+    </p>
+  </div>
+</div>
+
+
+<footer class="app-footer">
+  <img src="assets/img/logo.png" alt="PRIMECHANGE" height="28">
+  <p>CS向上アプリ v1.0 &copy; PRIMECHANGE</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">📊</span>ホーム</a>
+  <a href="strategy.html"><span class="nav-icon">📐</span>戦略</a>
+  <a href="alerts.html"><span class="nav-icon" style="position:relative;">🔔<span class="nav-badge badge-alerts"></span></span>アラート</a>
+  <a href="tasks.html"><span class="nav-icon" style="position:relative;">📋<span class="nav-badge badge-tasks"></span></span>タスク</a>
+  <a href="goals.html"><span class="nav-icon">🎯</span>目標</a>
+  <a href="checklists.html"><span class="nav-icon">✅</span>チェック</a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/export.js"></script>
+<script src="js/router.js"></script>
+<script>ExportManager.init();</script>
+</body>
+</html>

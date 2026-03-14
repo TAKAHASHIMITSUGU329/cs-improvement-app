@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS向上アプリ - 改善戦略</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="header-logo">
+    <img src="assets/img/logo.png" alt="PRIMECHANGE" height="40">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html">ホーム</a>
+    <a href="strategy.html">戦略</a>
+    <a href="alerts.html">アラート</a>
+    <a href="tasks.html">タスク</a>
+    <a href="goals.html">目標</a>
+    <a href="best-practices.html">ナレッジ</a>
+    <a href="checklists.html">チェック</a>
+    <a href="settings.html">設定</a>
+  </nav>
+  <div class="header-right">
+    <button class="menu-btn" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobile-menu">
+  <a href="index.html">ホーム</a>
+  <a href="strategy.html">戦略</a>
+  <a href="alerts.html">アラート</a>
+  <a href="tasks.html">タスク</a>
+  <a href="goals.html">目標</a>
+  <a href="best-practices.html">ナレッジ</a>
+  <a href="checklists.html">チェックリスト</a>
+  <a href="settings.html">設定</a>
+</div>
+
+<div class="container">
+
+  <!-- 全体KPI -->
+  <div class="section-header">
+    <span class="section-title">ポートフォリオ概況</span>
+  </div>
+  <div id="strategy-overview"><div class="loading">分析中</div></div>
+
+  <!-- 施策進捗 -->
+  <div class="section-header" style="margin-top:24px;">
+    <span class="section-title">施策進捗</span>
+    <div class="flex gap-8">
+      <button class="btn btn-primary btn-sm" id="register-tasks">施策をタスクに一括登録</button>
+      <button class="btn btn-outline btn-sm" id="register-goals">KPI目標を一括設定</button>
+    </div>
+  </div>
+  <div id="strategy-progress"></div>
+
+  <!-- クラスター分析 -->
+  <div class="section-header" style="margin-top:28px;">
+    <span class="section-title">クラスター分析（課題ヒートマップ）</span>
+  </div>
+  <div style="font-size:0.75rem;color:var(--text-light);margin-bottom:8px;">
+    数値は口コミ内のキーワード言及数。<span style="background:#FEE2E2;padding:1px 6px;border-radius:4px;">赤背景</span> = 閾値超過、<span style="background:#FEF3C7;padding:1px 6px;border-radius:4px;">黄背景</span> = 注意レベル
+  </div>
+  <div id="strategy-clusters"><div class="loading">分析中</div></div>
+
+  <!-- 改善ロードマップ -->
+  <div class="section-header" style="margin-top:28px;">
+    <span class="section-title">改善ロードマップ</span>
+  </div>
+  <div id="strategy-roadmap"><div class="loading">生成中</div></div>
+
+  <!-- ホテル別KPI目標 -->
+  <div class="section-header" style="margin-top:28px;">
+    <span class="section-title">ホテル別KPI目標（分析ベース自動算出）</span>
+  </div>
+  <div class="card" style="padding:0;">
+    <div id="strategy-kpi-targets"><div class="loading">計算中</div></div>
+  </div>
+
+</div>
+
+
+<footer class="app-footer">
+  <img src="assets/img/logo.png" alt="PRIMECHANGE" height="28">
+  <p>CS向上アプリ v1.0 &copy; PRIMECHANGE</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">📊</span>ホーム</a>
+  <a href="strategy.html"><span class="nav-icon">📐</span>戦略</a>
+  <a href="alerts.html"><span class="nav-icon" style="position:relative;">🔔<span class="nav-badge badge-alerts"></span></span>アラート</a>
+  <a href="tasks.html"><span class="nav-icon" style="position:relative;">📋<span class="nav-badge badge-tasks"></span></span>タスク</a>
+  <a href="goals.html"><span class="nav-icon">🎯</span>目標</a>
+  <a href="checklists.html"><span class="nav-icon">✅</span>チェック</a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/strategy.js"></script>
+<script src="js/router.js"></script>
+<script>StrategyManager.init();</script>
+</body>
+</html>

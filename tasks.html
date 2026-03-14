@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS向上アプリ - タスク管理</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/kanban.css">
+</head>
+<body>
+
+<header class="top-header">
+  <a href="index.html" class="header-logo">
+    <img src="assets/img/logo.png" alt="PRIMECHANGE" height="40">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html">ホーム</a>
+    <a href="strategy.html">戦略</a>
+    <a href="alerts.html">アラート</a>
+    <a href="tasks.html">タスク</a>
+    <a href="goals.html">目標</a>
+    <a href="best-practices.html">ナレッジ</a>
+    <a href="checklists.html">チェック</a>
+    <a href="settings.html">設定</a>
+  </nav>
+  <div class="header-right">
+    <button class="btn btn-outline btn-sm" id="auto-generate">自動生成</button>
+    <button class="menu-btn" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay" id="mobile-menu">
+  <a href="index.html">ホーム</a>
+  <a href="strategy.html">戦略</a>
+  <a href="alerts.html">アラート</a>
+  <a href="tasks.html">タスク</a>
+  <a href="goals.html">目標</a>
+  <a href="best-practices.html">ナレッジ</a>
+  <a href="checklists.html">チェックリスト</a>
+  <a href="settings.html">設定</a>
+</div>
+
+<div class="container">
+  <div class="kanban-board">
+    <div class="kanban-column" data-status="todo">
+      <div class="kanban-column-header">
+        <span>📥 TODO</span>
+        <span class="col-count">0</span>
+      </div>
+      <div class="kanban-cards"></div>
+    </div>
+    <div class="kanban-column" data-status="in_progress">
+      <div class="kanban-column-header">
+        <span>🔄 進行中</span>
+        <span class="col-count">0</span>
+      </div>
+      <div class="kanban-cards"></div>
+    </div>
+    <div class="kanban-column" data-status="done">
+      <div class="kanban-column-header">
+        <span>✅ 完了</span>
+        <span class="col-count">0</span>
+      </div>
+      <div class="kanban-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="fab" title="タスク追加">+</button>
+
+<!-- タスク追加モーダル -->
+<div class="modal-overlay" id="task-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>タスク追加</h3>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">タイトル</label>
+      <input class="form-input" id="task-title" placeholder="タスクの内容を入力">
+    </div>
+    <div class="form-group">
+      <label class="form-label">ホテル</label>
+      <select class="form-select" id="task-hotel"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">カテゴリ</label>
+      <select class="form-select" id="task-category"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">優先度</label>
+      <select class="form-select" id="task-priority">
+        <option value="low">低</option>
+        <option value="normal" selected>通常</option>
+        <option value="high">高</option>
+        <option value="urgent">緊急</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">期限</label>
+      <input class="form-input" id="task-deadline" type="date">
+    </div>
+    <button class="btn btn-primary" id="task-save" style="width:100%;margin-top:8px;">追加</button>
+  </div>
+</div>
+
+
+<footer class="app-footer">
+  <img src="assets/img/logo.png" alt="PRIMECHANGE" height="28">
+  <p>CS向上アプリ v1.0 &copy; PRIMECHANGE</p>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-icon">📊</span>ホーム</a>
+  <a href="strategy.html"><span class="nav-icon">📐</span>戦略</a>
+  <a href="alerts.html"><span class="nav-icon" style="position:relative;">🔔<span class="nav-badge badge-alerts"></span></span>アラート</a>
+  <a href="tasks.html"><span class="nav-icon" style="position:relative;">📋<span class="nav-badge badge-tasks"></span></span>タスク</a>
+  <a href="goals.html"><span class="nav-icon">🎯</span>目標</a>
+  <a href="checklists.html"><span class="nav-icon">✅</span>チェック</a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/data-loader.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/router.js"></script>
+<script>TasksManager.init();</script>
+</body>
+</html>
